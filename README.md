@@ -75,7 +75,7 @@ Keep your API keys private. Never commit `.env` or other secret files to GitHub.
 
 ## 🌐 Live Demo
 
-[Try Notes Reader Agent](ADD_YOUR_STREAMLIT_LINK_HERE)
+[Try Notes Reader Agent](https://notes-reader-agent.streamlit.app/)
 
 ## 👩‍💻 Author
 
