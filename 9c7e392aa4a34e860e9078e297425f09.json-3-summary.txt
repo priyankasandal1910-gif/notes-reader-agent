@@ -1,0 +1,47 @@
+**Key Concepts – Transfer of Control Instructions (TCI)**  
+
+- **Normal execution:** PC increments automatically → sequential addresses (e.g., 1000H → 1001H → 1002H …).  
+- **TCI purpose:** Change the flow by jumping to a non‑sequential address (e.g., 1000H → 1001H → 2000H).  
+
+---
+
+### Types of TCI  
+
+| Type | Description | Typical Mnemonics |
+|------|-------------|-------------------|
+| **Unconditional** | Always jumps, no condition checked. | `JMP`, `CALL`, `RET` |
+| **Conditional**   | Jumps only if a specific flag condition is true; otherwise execution continues sequentially. | `JZ`, `JNZ`, `JC`, `JNC`, `JP`, `JM`, `JPE`, `JPO` |
+
+---
+
+### Unconditional Instructions  
+
+- **`JMP address`** – Directly transfers control to the specified address.  
+- **`CALL address`** – Pushes the return address onto the stack, then jumps to a subroutine.  
+- **`RET`** – Pops the return address from the stack and resumes execution after the call.  
+
+---
+
+### Conditional Instructions (CTI) – Flag‑based conditions  
+
+| Instruction | Flag condition for jump |
+|-------------|------------------------|
+| `JZ` (Jump if Zero) | Z = 1 |
+| `JNZ` (Jump if Not Zero) | Z = 0 |
+| `JC` (Jump if Carry) | CY = 1 |
+| `JNC` (Jump if Not Carry) | CY = 0 |
+| *(others: JP, JM, JPE, JPO – test sign, parity, etc.)* |
+
+- Processor evaluates the relevant flag; if true, control jumps to the given address, else execution proceeds to the next sequential instruction.  
+
+---
+
+### Call Instruction Flow  
+
+1. Execute `CALL address`.  
+2. **Push** current PC (return address) onto the stack.  
+3. **Transfer** control to the subprogram at `address`.  
+
+---  
+
+**Takeaway:** TCIs enable both unconditional jumps and flag‑controlled branches, allowing loops, subroutines, and complex program flow beyond simple sequential execution.
